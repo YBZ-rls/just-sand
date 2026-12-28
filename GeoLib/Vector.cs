@@ -1,9 +1,14 @@
 ﻿namespace GeoLib;
 
-public struct Vector
+/// <summary>
+/// Vector constructor
+/// </summary>
+/// <param name="x">x value of vector</param>
+/// <param name="y">y value of vector</param>
+public struct Vector(float x, float y)
 {
     // backing x
-    private float _x;
+    private float _x = x;
     /// <summary>
     /// Positional value X of Vector
     /// </summary>
@@ -14,7 +19,7 @@ public struct Vector
     }
 
     // backing y
-    private float _y;
+    private float _y = y;
     /// <summary>
     /// Positional value Y of Vector
     /// </summary>
@@ -22,17 +27,6 @@ public struct Vector
     {
         readonly get { return _y; }
         set { _y = value; }
-    }
-
-    /// <summary>
-    /// Vector constructor
-    /// </summary>
-    /// <param name="x">x value of vector</param>
-    /// <param name="y">y value of vector</param>
-    public Vector(float x, float y)
-    {
-        _x = x;
-        _y = y;
     }
 
     /// <summary>
