@@ -2,7 +2,6 @@
 using GeoLib.Interfaces;
 using SandsSimulation.Interfaces;
 using System.Diagnostics;
-using System.Numerics;
 
 namespace SandsSimulation;
 
@@ -45,6 +44,12 @@ internal class Surface : ISurface
         private set { _grains = value; }
     }
 
+    public Surface(int width, int height)
+    {
+        _width = width;
+        _height = height;
+    }
+
     /// <summary>
     /// Clears surface of all items
     /// </summary>
@@ -74,7 +79,12 @@ internal class Surface : ISurface
     /// </summary>
     public void Update()
     {
-
+        for (int t = 0; t < _grains.Count; t++)
+        {
+            float[] newPos = GetNewPosition(t);
+            _grains[t].X = newPos[0];
+            _grains[t].Y = newPos[1];
+        }
     }
 
     private readonly static Random _r = new();
