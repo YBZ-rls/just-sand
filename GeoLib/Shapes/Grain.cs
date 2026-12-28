@@ -12,19 +12,26 @@ internal class Grain: IGrain
     public float X
     {
         get { return _x; }
-        set { _x = MinBounds(value); }
+        set 
+        { 
+            _x = MinBounds(value);
+            _vertices = GetVertices();
+        }
     }
 
     // top left y
     private float _y;
     /// <summary>
-    /// Gets or sets the Y-coordinate.
+    /// Top Left Y Coordinates of Grain
     /// </summary>
-    /// <remarks>The value is adjusted to the minimum bounds when set.</remarks>
     public float Y
     {
         get { return _y; }
-        set { _y = MinBounds(value); }
+        set 
+        { 
+            _y = MinBounds(value);
+            _vertices = GetVertices();
+        }
     }
 
     private float _width = DefaultValues.GRAIN_DEFAULT_SIZE;
@@ -72,7 +79,7 @@ internal class Grain: IGrain
         _x = x;
         _y = y;
         _color = new Colour(c);
-        _vertices = GetVertices(_x, _y, _width, _height);
+        _vertices = GetVertices();
     }
 
     /// <summary>
@@ -82,14 +89,14 @@ internal class Grain: IGrain
     /// <param name="y">Y coordinate of Grain</param>
     public Grain(float x, float y) : this(x,y,DefaultValues.GRAIN_DEFAULT_COLOUR) { }
 
-    private static Vector[] GetVertices(float x, float y, float width, float height)
+    private Vector[] GetVertices()
     {
         return
         [
-            new(x, y),
-            new(x+width, y),
-            new(x, y+height),
-            new(x+width, y+height)
+            new(_x, _y),
+            new(_x+_width, _y),
+            new(_x+_width, _y+_height),
+            new(_x, _y+_height)
         ];
     }
 

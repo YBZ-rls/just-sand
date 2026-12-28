@@ -2,4 +2,5 @@
   <Project Path="GeoLib/GeoLib.csproj" Id="18267272-4416-461e-b9b7-8b14492e0a37" />
   <Project Path="RenderLib/RenderLib.csproj" Id="0db8fec1-5fe9-4e62-8823-68dbe1f1cbce" />
   <Project Path="Sands/Sands.csproj" Id="52e492cb-85ff-4362-b671-9840a2ec554e" />
+  <Project Path="SandsSimulation/SandsSimulation.csproj" Id="d81d0085-efc4-4885-bb5c-b2613921e6c0" />
 </Solution>
