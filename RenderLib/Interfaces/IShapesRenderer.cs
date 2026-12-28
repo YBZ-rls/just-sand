@@ -1,4 +1,6 @@
-﻿namespace RenderLib.Interfaces;
+﻿using GeoLib.Interfaces;
+
+namespace RenderLib.Interfaces;
 
 public interface IShapesRenderer : IDisposable
 {
