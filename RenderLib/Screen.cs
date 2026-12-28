@@ -19,6 +19,7 @@ public class Screen : IScreen
 
         _renderTarget = renderTarget;
     }
+
     public Rectangle CalculateDestinationRectangle()
     {
         bool isVertical = false;
