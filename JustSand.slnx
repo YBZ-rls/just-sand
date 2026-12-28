@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="RenderLib/RenderLib.csproj" Id="0db8fec1-5fe9-4e62-8823-68dbe1f1cbce" />
   <Project Path="Sands/Sands.csproj" Id="52e492cb-85ff-4362-b671-9840a2ec554e" />
 </Solution>
