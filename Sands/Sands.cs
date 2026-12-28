@@ -22,8 +22,8 @@ namespace Sands
         private IScreen _screen;
         private ICustomKeyboard _keyboard;
         private ICustomMouse _mouse;
-        private int _defaultWindowWidth = 1920;
-        private int _defaultWindowHeight = 1080;
+        private int _defaultWindowWidth = 640;
+        private int _defaultWindowHeight = 480;
 
         public Sands()
         {
@@ -37,8 +37,8 @@ namespace Sands
         protected override void Initialize()
         {
             base.Initialize();
-            _graphics.PreferredBackBufferWidth = 1920;
-            _graphics.PreferredBackBufferHeight = 1080;
+            _graphics.PreferredBackBufferWidth = _defaultWindowWidth;
+            _graphics.PreferredBackBufferHeight = _defaultWindowHeight;
             _keyboard = CustomKeyboard.Instance;
             _mouse = CustomMouse.Instance;
             _surface = SandsSimulationFactory.CreateSurface(_defaultWindowWidth, _defaultWindowHeight);
@@ -69,6 +69,10 @@ namespace Sands
                     if (_mouse.IsLeftButtonDown())
                     {
                         _surface.AddGrain(ShapesFactory.CreateGrain(mouseX, mouseY));
+                        _surface.AddGrain(ShapesFactory.CreateGrain(mouseX-1, mouseY));
+                        _surface.AddGrain(ShapesFactory.CreateGrain(mouseX+1, mouseY));
+                        _surface.AddGrain(ShapesFactory.CreateGrain(mouseX, mouseY-1));
+                        _surface.AddGrain(ShapesFactory.CreateGrain(mouseX, mouseY+1));
                     }
                     if (_mouse.IsRightButtonClicked())
                         _surface.Clear();

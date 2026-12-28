@@ -61,17 +61,34 @@ internal class Surface : ISurface
     /// <param name="g"></param>
     public void AddGrain(IGrain g)
     {
-        if (g.X > Width || g.Y > Height || CheckOverlap(g))
+        if (g.X < 0 || g.Y < 0 || g.X + g.Width > Width || g.Y + g.Height > Height || CheckOverlap(g))
             return;
         _grains.Add(g);
     }
 
 
     // returns true if new grain overlaps with one already on surface
-    private bool CheckOverlap(IGrain g)
+    private bool CheckOverlap(IGrain g, IGrain? exclude = null)
     {
-        IGrain? gc = _grains.Find(grain => grain.X == g.X && grain.Y == g.Y);
-        return !(gc == null);
+        return CheckOverlap(g.X, g.Y, g.Width, g.Height, exclude ?? g);
+
+    }
+
+    private bool CheckOverlap(float x, float y, float width, float height, IGrain? exclude = null)
+    {
+        foreach(IGrain grain in _grains)
+        {
+            if (ReferenceEquals(grain, exclude))
+                continue;
+            if (
+                x < grain.X + grain.Width &&
+                x + width > grain.X &&
+                y < grain.Y + grain.Height &&
+                y + height > grain.Y
+                )
+                return true;
+        }
+        return false;
     }
 
     /// <summary>
@@ -92,25 +109,26 @@ internal class Surface : ISurface
     {
         Debug.Assert(_grains.Count > index && 0 <= index);
         IGrain current = _grains.ElementAt(index);
-        if (current.Y == _height)
+        if (current.Y + current.Height >= _height)
             return [current.X, current.Y];
-        bool isLeftBounds = current.X == 0;
-        bool isRightBounds = current.X == _width;
-        bool underAvailable = !CheckOverlap(ShapesFactory.CreateGrain(current.X, current.Y+1));
+        bool isLeftBounds = current.X - current.Width < 0;
+        bool isRightBounds = current.X + current.Width + current.Width > _width;
+        bool underAvailable = !CheckOverlap(current.X, current.Y + 1, current.Width, current.Height, current);
+
         bool leftAvailable = false;
         if (!isLeftBounds)
-            leftAvailable = !CheckOverlap(ShapesFactory.CreateGrain(current.X - 1, current.Y + 1));
+            leftAvailable = !CheckOverlap(current.X - current.Width, current.Y + current.Height, current.Width, current.Height, current);
         bool rightAvailable = false;
         if (!isRightBounds)
-            rightAvailable = !CheckOverlap(ShapesFactory.CreateGrain(current.X + 1, current.Y + 1));
+            rightAvailable = !CheckOverlap(current.X + current.Width, current.Y + current.Height, current.Width, current.Height, current);
 
         if (underAvailable)
             return [current.X, current.Y+1];
-        float[] left = [current.X-1, current.Y+1];
-        float[] right = [current.X + 1, current.Y + 1];
+        float[] left = [current.X-current.Width, current.Y+current.Height];
+        float[] right = [current.X + current.Width, current.Y + current.Height];
         if (leftAvailable && rightAvailable)
         {
-            int rand = _r.Next(1);
+            int rand = _r.Next(2);
             if (rand == 0)
                 return left;
             else
