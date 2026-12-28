@@ -12,7 +12,11 @@ internal class Grain: IGrain
     public float X
     {
         get { return _x; }
-        set { _x = MinBounds(value); }
+        set 
+        { 
+            _x = MinBounds(value);
+            _vertices = GetVertices();
+        }
     }
 
     // top left y
@@ -23,7 +27,11 @@ internal class Grain: IGrain
     public float Y
     {
         get { return _y; }
-        set { _y = MinBounds(value); }
+        set 
+        { 
+            _y = MinBounds(value);
+            _vertices = GetVertices();
+        }
     }
 
     private float _width = DefaultValues.GRAIN_DEFAULT_SIZE;

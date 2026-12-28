@@ -7,6 +7,7 @@ using RenderLib.Interfaces;
 using SandsSimulation;
 using SandsSimulation.Interfaces;
 using System;
+using System.Threading.Tasks;
 
 namespace Sands
 {
@@ -41,6 +42,7 @@ namespace Sands
             _keyboard = CustomKeyboard.Instance;
             _mouse = CustomMouse.Instance;
             _surface = SandsSimulationFactory.CreateSurface(_defaultWindowWidth, _defaultWindowHeight);
+            _graphics.ApplyChanges();
 
         }
 
@@ -68,6 +70,8 @@ namespace Sands
                     {
                         _surface.AddGrain(ShapesFactory.CreateGrain(mouseX, mouseY));
                     }
+                    if (_mouse.IsRightButtonClicked())
+                        _surface.Clear();
                 }
                 
             } catch (ArgumentException)
@@ -82,12 +86,15 @@ namespace Sands
         {
             _screen.Set();
             GraphicsDevice.Clear(Color.White);
+            _shapesRenderer.Begin();
             for (int t = 0; t < _surface.Grains.Count; t++)
             {
-                _shapesRenderer.Begin();
+                
                 _shapesRenderer.DrawShape(_surface.Grains[t]);
-                _shapesRenderer.End();
+                
             }
+            _shapesRenderer.End();
+            _shapesRenderer.End();
             _screen.UnSet();
             _screen.Present(_spritesRenderer);
             base.Draw(gameTime);
