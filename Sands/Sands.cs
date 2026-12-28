@@ -7,6 +7,7 @@ namespace Sands
     public class Sands : Game
     {
         private GraphicsDeviceManager _graphics;
+
         private SpriteBatch _spriteBatch;
 
         public Sands()
